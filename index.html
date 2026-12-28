@@ -1,1323 +1,182 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naveen Kalapala | DevOps & SRE Engineer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #fafafa;
-            --text-color: #333333;
-            --primary-color: #2563eb;
-            --secondary-color: #7c3aed;
-            --card-bg: #ffffff;
-            --header-bg: rgba(255, 255, 255, 0.9);
-            --shadow: rgba(0, 0, 0, 0.1);
-            --transition: all 0.4s ease;
-            --section-spacing: 8rem;
-        }
-
-        .dark-mode {
-            --bg-color: #121212;
-            --text-color: #f5f5f5;
-            --primary-color: #3b82f6;
-            --secondary-color: #8b5cf6;
-            --card-bg: #1e1e1e;
-            --header-bg: rgba(30, 30, 30, 0.9);
-            --shadow: rgba(0, 0, 0, 0.3);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            transition: var(--transition);
-            overflow-x: hidden;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        section {
-            padding: var(--section-spacing) 0;
-        }
-
-        .section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2.8rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 4rem;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 5px;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-            border-radius: 3px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-            font-size: 1.1rem;
-            letter-spacing: 0.5px;
-        }
-
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-        }
-
-        .btn-outline:hover {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-        }
-
-        /* Header Styles */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: var(--header-bg);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            box-shadow: 0 2px 15px var(--shadow);
-            transition: var(--transition);
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 0;
-        }
-
-        .logo {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--text-color);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo span {
-            color: var(--primary-color);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-
-        .nav-links li {
-            margin-left: 2.5rem;
-        }
-
-        .nav-links a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            position: relative;
-            font-size: 1.1rem;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary-color);
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .theme-toggle {
-            background: none;
-            border: none;
-            color: var(--text-color);
-            font-size: 1.3rem;
-            cursor: pointer;
-            margin-left: 2rem;
-            transition: var(--transition);
-        }
-
-        .theme-toggle:hover {
-            transform: rotate(30deg);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-color);
-            font-size: 1.8rem;
-            cursor: pointer;
-            z-index: 1001;
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(124, 58, 237, 0.05));
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 700px;
-        }
-
-        .hero h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 4.5rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.5px;
-        }
-
-        .hero h1 span {
-            color: var(--primary-color);
-            display: block;
-        }
-
-        .hero p {
-            font-size: 1.4rem;
-            margin-bottom: 3rem;
-            opacity: 0.9;
-            max-width: 600px;
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .tech-stack {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .tech-stack span {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--card-bg);
-            padding: 0.8rem 1.5rem;
-            border-radius: 30px;
-            font-size: 1rem;
-            font-weight: 500;
-            box-shadow: 0 5px 15px var(--shadow);
-        }
-
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
-            clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
-            z-index: 1;
-        }
-
-        .floating-elements {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 50%;
-            height: 100%;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .floating-element {
-            position: absolute;
-            background: rgba(37, 99, 235, 0.1);
-            border-radius: 50%;
-            opacity: 0.6;
-            animation: float 15s infinite linear;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translateY(0) rotate(0deg);
-            }
-            100% {
-                transform: translateY(-1000px) rotate(720deg);
-            }
-        }
-
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-img-container {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .about-img {
-            border-radius: 20px;
-            overflow: hidden;
-            width: 100%;
-            height: 400px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-            transition: var(--transition);
-            background: #f0f0f0;
-        }
-
-        .about-img:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
-        }
-
-        .about-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .about-text h3 {
-            font-size: 2.2rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary-color);
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 1.5rem;
-            margin-top: 2.5rem;
-        }
-
-        .social-icons a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            background-color: var(--card-bg);
-            color: var(--text-color);
-            border-radius: 50%;
-            font-size: 1.3rem;
-            transition: var(--transition);
-            box-shadow: 0 5px 15px var(--shadow);
-        }
-
-        .social-icons a:hover {
-            transform: translateY(-8px);
-            color: var(--primary-color);
-            box-shadow: 0 10px 20px var(--shadow);
-        }
-
-        /* Experience Section */
-        .experience-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 3rem;
-        }
-
-        .experience-card {
-            background-color: var(--card-bg);
-            border-radius: 20px;
-            padding: 2.5rem;
-            box-shadow: 0 15px 40px var(--shadow);
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .experience-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 20px 50px var(--shadow);
-        }
-
-        .experience-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 5px;
-            height: 100%;
-            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
-        }
-
-        .experience-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.8rem;
-        }
-
-        .experience-icon i {
-            font-size: 2.5rem;
-            color: white;
-        }
-
-        .experience-card h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .experience-card ul {
-            padding-left: 1.5rem;
-        }
-
-        .experience-card li {
-            margin-bottom: 1rem;
-            position: relative;
-            font-size: 1.1rem;
-        }
-
-        .experience-card li::before {
-            content: '▹';
-            position: absolute;
-            left: -1.5rem;
-            color: var(--primary-color);
-            font-size: 1.2rem;
-        }
-
-        /* Skills Section */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .skill-category {
-            background-color: var(--card-bg);
-            border-radius: 20px;
-            padding: 2.5rem;
-            box-shadow: 0 15px 40px var(--shadow);
-            transition: var(--transition);
-        }
-
-        .skill-category:hover {
-            transform: translateY(-8px);
-        }
-
-        .skill-category h3 {
-            font-size: 1.6rem;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .skill-category h3 i {
-            color: var(--primary-color);
-            font-size: 1.8rem;
-        }
-
-        .skill-item {
-            margin-bottom: 2rem;
-        }
-
-        .skill-info {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.8rem;
-            font-size: 1.1rem;
-        }
-
-        .skill-bar {
-            height: 10px;
-            background-color: rgba(0, 0, 0, 0.1);
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-            border-radius: 5px;
-            position: relative;
-        }
-
-        .skill-progress::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3));
-        }
-
-        /* Contact Section */
-        .contact-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 4rem;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1.5rem;
-        }
-
-        .contact-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-
-        .contact-details h3 {
-            font-size: 1.4rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-details p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-        .contact-form {
-            background-color: var(--card-bg);
-            border-radius: 20px;
-            padding: 2.5rem;
-            box-shadow: 0 15px 40px var(--shadow);
-            position: relative;
-        }
-
-        .contact-form h3 {
-            font-size: 1.8rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            color: var(--primary-color);
-        }
-
-        .form-group {
-            margin-bottom: 1.8rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.8rem;
-            font-weight: 500;
-            font-size: 1.1rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem 1.5rem;
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            border-radius: 12px;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: inherit;
-            font-size: 1.1rem;
-            transition: var(--transition);
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-        }
-
-        .form-group textarea {
-            height: 180px;
-            resize: vertical;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 1.2rem;
-            font-size: 1.2rem;
-            margin-top: 1rem;
-        }
-
-        .form-status {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--card-bg);
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-            z-index: 10;
-            padding: 2rem;
-            text-align: center;
-        }
-
-        .form-status.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .form-status i {
-            font-size: 4rem;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-        }
-
-        .form-status h3 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .form-status p {
-            font-size: 1.1rem;
-            max-width: 80%;
-            line-height: 1.6;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--card-bg);
-            padding: 4rem 0 2rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .footer-logo {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-        }
-
-        .footer-logo span {
-            color: var(--primary-color);
-        }
-
-        .footer-social {
-            display: flex;
-            justify-content: center;
-            gap: 1.8rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .footer-social a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 55px;
-            height: 55px;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            border-radius: 50%;
-            font-size: 1.5rem;
-            transition: var(--transition);
-            box-shadow: 0 5px 15px var(--shadow);
-        }
-
-        .footer-social a:hover {
-            transform: translateY(-8px);
-            color: var(--primary-color);
-            box-shadow: 0 10px 20px var(--shadow);
-        }
-
-        .copyright {
-            font-size: 1rem;
-            opacity: 0.8;
-            margin-top: 2rem;
-        }
-
-        /* Animations */
-        .hidden {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease-out;
-        }
-
-        .show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .fade-in {
-            animation: fadeIn 1s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* Media Queries */
-        @media (max-width: 992px) {
-            .hero h1 {
-                font-size: 3.8rem;
-            }
-            
-            .about-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 3rem;
-            }
-            
-            .about-img {
-                max-width: 400px;
-                margin: 0 auto;
-            }
-            
-            .social-icons {
-                justify-content: center;
-            }
-            
-            .section-title {
-                font-size: 2.5rem;
-            }
-            
-            .experience-container {
-                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                flex-direction: column;
-                background-color: var(--card-bg);
-                width: 70%;
-                height: 100vh;
-                padding: 8rem 2rem 2rem;
-                transition: var(--transition);
-                box-shadow: -5px 0 25px var(--shadow);
-                z-index: 1000;
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .nav-links li {
-                margin: 1.8rem 0;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-            
-            .hero h1 {
-                font-size: 3.2rem;
-            }
-            
-            .hero p {
-                font-size: 1.2rem;
-            }
-            
-            .hero-bg {
-                display: none;
-            }
-            
-            .section-title {
-                font-size: 2.2rem;
-            }
-            
-            .hero-btns {
-                flex-direction: column;
-                gap: 1.2rem;
-            }
-            
-            .tech-stack {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .container {
-                padding: 0 1.5rem;
-            }
-            
-            .hero {
-                text-align: center;
-            }
-            
-            .hero h1 {
-                font-size: 2.8rem;
-            }
-            
-            .hero p {
-                font-size: 1.1rem;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .experience-card {
-                padding: 2rem;
-            }
-            
-            .skill-category {
-                padding: 2rem;
-            }
-            
-            .contact-form {
-                padding: 2rem;
-            }
-            
-            .footer-logo {
-                font-size: 2.2rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5f0">
+  <meta name="description" content="Naveen Kalapala is a Site Reliability Engineer focused on Kubernetes, cloud infrastructure, observability, automation and production reliability.">
+  <meta property="og:title" content="Naveen Kalapala — Site Reliability Engineer">
+  <meta property="og:description" content="Building reliable systems. Making production easier to understand.">
+  <meta property="og:type" content="website">
+  <title>Naveen Kalapala — Site Reliability Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--bg:#f5f5f0;--surface:#fff;--surface-2:#eeeee8;--ink:#20231f;--muted:#73776f;--line:#dedfd7;--accent:#386b55;--accent-2:#c8e2d1;--warm:#e7a85b;--shadow:0 18px 60px rgba(31,42,34,.08);--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif}
+    [data-theme=dark]{color-scheme:dark;--bg:#141915;--surface:#1c241e;--surface-2:#242e27;--ink:#eef2ec;--muted:#a2aca2;--line:#354239;--accent:#9ac9a9;--accent-2:#304d3b;--warm:#e7b16f;--shadow:0 18px 60px rgba(0,0,0,.2)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;transition:background .25s,color .25s}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.mono{font-family:var(--mono);letter-spacing:.02em}.eyebrow{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--accent)}.muted{color:var(--muted)}.section{padding:112px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:46px}.section-head h2{font:700 clamp(32px,5vw,54px)/1.05 var(--display);letter-spacing:-.055em;margin:12px 0 0}.section-head p{max-width:380px;color:var(--muted);margin:0}.topline{height:3px;background:var(--accent);position:fixed;top:0;left:0;width:0;z-index:1000}
+    header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:800 18px var(--display);letter-spacing:-.06em}.brand span{color:var(--accent)}.navlinks{display:flex;align-items:center;gap:28px}.navlinks a{font-size:13px;color:var(--muted);transition:color .2s}.navlinks a:hover,.navlinks a.active{color:var(--ink)}.navright{display:flex;align-items:center;gap:12px}.theme,.menu{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer}.menu{display:none}.availability{display:flex;align-items:center;gap:8px;font:11px var(--mono);color:var(--muted);margin-right:6px}.dot{width:7px;height:7px;border-radius:50%;background:#65a879;box-shadow:0 0 0 4px color-mix(in srgb,#65a879 15%,transparent)}
+    .hero{padding:92px 0 88px;min-height:640px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:52px}.hero h1{font:800 clamp(54px,8vw,94px)/.99 var(--display);letter-spacing:-.075em;margin:20px 0 24px;max-width:740px}.hero h1 em{font-style:normal;color:var(--accent)}.hero-copy{font-size:18px;line-height:1.75;color:var(--muted);max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:6px;border:1px solid var(--line);font-size:13px;font-weight:600;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.secondary{background:var(--surface)}.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:38px;color:var(--muted);font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em}.hero-meta span{display:flex;align-items:center;gap:8px}.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--accent-2);filter:blur(2px);right:-90px;top:-120px;opacity:.7}.terminal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px;position:relative}.terminal-dots{display:flex;gap:6px}.terminal-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.terminal-label{font:10px var(--mono);color:var(--muted)}.terminal-body{position:relative;padding:22px 0 4px;font:12px/2 var(--mono)}.terminal-line{display:flex;gap:12px}.terminal-line .prompt{color:var(--accent)}.terminal-line .key{color:var(--muted)}.terminal-line .value{color:var(--ink)}.terminal-line .good{color:#6aa77c}.mini-chart{height:104px;margin-top:20px;border-top:1px solid var(--line);display:flex;align-items:end;gap:7px;padding-top:15px}.mini-chart i{display:block;flex:1;background:var(--accent);opacity:.78;border-radius:3px 3px 0 0;min-height:8px}.terminal-foot{display:flex;justify-content:space-between;margin-top:12px;color:var(--muted);font:10px var(--mono)}
+    .intro-strip{padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.strip-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.strip-label{font:10px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.strip-items{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;font-weight:600}.strip-items span:before{content:"✳";color:var(--accent);margin-right:8px}
+    .about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px}.about-aside{position:relative}.about-stamp{width:190px;height:190px;border-radius:50%;background:var(--accent-2);display:grid;place-items:center;color:var(--accent);font:800 56px var(--display);letter-spacing:-.08em;transform:rotate(-8deg);margin:10px 0 28px}.about-aside .mono{font-size:10px;color:var(--muted)}.about-copy h3{font:700 27px/1.25 var(--display);letter-spacing:-.04em;margin:0 0 20px}.about-copy p{color:var(--muted);font-size:15px;margin:0 0 16px}.about-note{margin-top:28px;padding:18px 20px;border-left:2px solid var(--accent);background:var(--surface);font-size:13px;color:var(--muted)}
+    .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.impact{background:var(--surface);border:1px solid var(--line);padding:25px 22px;border-radius:8px}.impact strong{display:block;font:800 42px var(--display);letter-spacing:-.06em;color:var(--accent)}.impact span{font-size:12px;color:var(--muted);display:block;line-height:1.5;margin-top:7px}
+    .timeline{display:grid;grid-template-columns:220px 1fr;gap:38px;padding:30px 0;border-top:1px solid var(--line)}.timeline:last-child{border-bottom:1px solid var(--line)}.timeline-date{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.timeline h3{font:700 22px var(--display);letter-spacing:-.04em;margin:0}.timeline h4{font-size:13px;color:var(--accent);margin:4px 0 14px;font-weight:600}.timeline p,.timeline li{font-size:14px;color:var(--muted)}.timeline ul{padding-left:18px;margin:0}.timeline li{margin:7px 0}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}.filter{padding:8px 13px;border:1px solid var(--line);border-radius:30px;background:transparent;color:var(--muted);font:11px var(--mono);cursor:pointer}.filter.active{background:var(--accent);color:white;border-color:var(--accent)}.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .25s,box-shadow .25s}.project:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.project-visual{height:205px;background:var(--surface-2);padding:22px;position:relative;overflow:hidden}.visual-window{height:100%;border:1px solid color-mix(in srgb,var(--muted) 25%,transparent);border-radius:7px;background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:9px}.visual-head{display:flex;gap:5px}.visual-head i{width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.5}.visual-row{display:flex;gap:8px;flex:1}.visual-box{background:var(--surface-2);border-radius:4px;flex:1;position:relative;overflow:hidden}.visual-box:after{content:"";position:absolute;left:10%;right:10%;height:3px;top:25%;background:var(--accent);opacity:.65;box-shadow:0 17px 0 var(--line),0 34px 0 var(--line),0 51px 0 var(--line)}.visual-box.chart:after{height:40%;top:auto;bottom:0;background:linear-gradient(135deg,transparent 40%,var(--accent) 41%);box-shadow:none;clip-path:polygon(0 70%,25% 35%,45% 55%,68% 10%,100% 25%,100% 100%,0 100%)}.visual-tag{position:absolute;right:28px;top:28px;background:var(--accent);color:white;font:10px var(--mono);padding:5px 8px;border-radius:3px}.project-content{padding:23px}.project-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.project-top h3{font:700 20px var(--display);letter-spacing:-.04em;margin:0}.project-link{color:var(--accent);font-size:18px}.project-content p{font-size:13px;color:var(--muted);min-height:62px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.tags span{font:10px var(--mono);padding:5px 8px;background:var(--surface-2);border-radius:3px;color:var(--muted)}.project[hidden]{display:none}
+    .demo-shell{display:grid;grid-template-columns:.85fr 1.15fr;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}.demo-intro{padding:34px;border-right:1px solid var(--line)}.demo-intro h3{font:700 26px var(--display);letter-spacing:-.04em;margin:10px 0}.demo-intro p{font-size:13px;color:var(--muted)}.demo-intro button{margin-top:16px}.demo-console{background:#17201a;color:#d8e4d9;padding:25px;font:12px/1.8 var(--mono);min-height:300px}.console-head{display:flex;justify-content:space-between;color:#8da894;font-size:10px;border-bottom:1px solid #35443a;padding-bottom:12px;margin-bottom:18px}.console-output{white-space:pre-wrap;color:#b6c9b9}.console-output .ok{color:#8ed6a1}.console-output .warn{color:#efbd75}.console-cursor{display:inline-block;width:7px;height:14px;background:#8ed6a1;vertical-align:middle;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+    .architecture{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px}.arch-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:center}.arch-node{border:1px solid var(--line);background:var(--surface-2);padding:18px 10px;text-align:center;border-radius:6px}.arch-node strong{display:block;font:600 12px var(--display)}.arch-node small{font:10px var(--mono);color:var(--muted)}.arch-arrow{text-align:center;color:var(--accent);font-size:18px}.arch-note{font-size:12px;color:var(--muted);margin:22px 0 0}
+    .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skill-card{padding:23px;background:var(--surface);border:1px solid var(--line);border-radius:8px}.skill-card h3{font:700 15px var(--display);margin:0 0 14px}.skill-card p{font-size:12px;color:var(--muted);margin:0;line-height:2}.skill-card p span{color:var(--ink)}
+    .learning-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.learning-card{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:8px}.learning-card .eyebrow{font-size:10px}.learning-card h3{font:700 18px var(--display);margin:10px 0}.learning-card p{font-size:13px;color:var(--muted);margin:0}
+    .contact-panel{background:var(--accent);color:#fff;padding:48px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:32px}.contact-panel h2{font:800 clamp(34px,5vw,58px)/1.05 var(--display);letter-spacing:-.06em;margin:12px 0}.contact-panel p{color:rgba(255,255,255,.76);max-width:460px;font-size:14px}.contact-panel .btn{background:#fff;color:#20392b;border-color:#fff;white-space:nowrap}.contact-panel .eyebrow{color:#c9e2d0}
+    footer{padding:30px 0 42px}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:25px;color:var(--muted);font-size:11px}.footer-links{display:flex;gap:18px}.footer-links a:hover{color:var(--accent)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:36px;padding-top:72px}.hero-card{max-width:560px}.about-grid{grid-template-columns:1fr;gap:25px}.about-aside{display:flex;align-items:center;gap:24px}.about-stamp{width:115px;height:115px;font-size:36px;margin:0}.impact-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:150px 1fr}.demo-shell{grid-template-columns:1fr}.demo-intro{border-right:0;border-bottom:1px solid var(--line)}.skill-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.wrap{width:min(100% - 32px,1120px)}.nav{height:66px}.menu{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);padding:18px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.navlinks.open{display:flex}.availability{display:none}.hero{padding:65px 0 58px;min-height:0}.hero h1{font-size:clamp(52px,15vw,76px)}.hero-copy{font-size:16px}.hero-meta{gap:12px;font-size:9px}.section{padding:78px 0}.section-head{display:block;margin-bottom:30px}.section-head p{margin-top:16px}.project-grid,.learning-grid{grid-template-columns:1fr}.project-visual{height:180px}.impact-grid{gap:8px}.impact{padding:18px 14px}.impact strong{font-size:34px}.timeline{grid-template-columns:1fr;gap:8px;padding:24px 0}.arch-flow{grid-template-columns:1fr}.arch-arrow{transform:rotate(90deg)}.skill-grid{grid-template-columns:1fr}.contact-panel{padding:30px 24px;display:block}.contact-panel .btn{margin-top:12px}.footer-row{align-items:flex-start;flex-direction:column}.about-aside{align-items:center}.about-stamp{width:88px;height:88px;font-size:28px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container nav-container">
-            <a href="#" class="logo">Naveen<span>.</span></a>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="theme-toggle" id="theme-toggle">
-                <i class="fas fa-moon"></i>
-            </button>
-            <button class="mobile-menu-btn" id="mobile-menu-btn">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-    </header>
+  <div class="topline" id="scroll-progress"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">NAVEEN<span>.</span></a>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#lab">Engineering lab</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="navright">
+        <span class="availability"><i class="dot"></i> BUILDING RELIABLE SYSTEMS</span>
+        <button class="theme" id="theme-toggle" aria-label="Toggle color theme">◐</button>
+        <button class="menu" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
-            <h1>Naveen Kalapala <span>DevOps & SRE Engineer</span></h1>
-            <p>Ensuring uptime, performance, and automation at scale.</p>
-            <div class="hero-btns">
-                <a href="#" class="btn">Download Resume</a>
-                <a href="#contact" class="btn btn-outline">Get in Touch</a>
-            </div>
-            <div class="tech-stack">
-                <span><i class="fab fa-aws"></i> AWS</span>
-                <span><i class="fas fa-code"></i> Terraform</span>
-                <span><i class="fab fa-docker"></i> Docker</span>
-                <span><i class="fas fa-cube"></i> Kubernetes</span>
-                <span><i class="fab fa-python"></i> Python</span>
-                <span><i class="fas fa-chart-line"></i> Prometheus</span>
-                <span><i class="fas fa-play-circle"></i> Ansible</span>
-                <span><i class="fas fa-chart-bar"></i> Grafana</span>
-            </div>
+  <main id="home">
+    <section class="wrap hero">
+      <div class="reveal">
+        <div class="eyebrow">SITE RELIABILITY ENGINEER · INDIA</div>
+        <h1>Making<br>systems <em>reliable.</em></h1>
+        <p class="hero-copy">I'm Naveen — an engineer working at the intersection of cloud infrastructure, Kubernetes and observability. I make production systems easier to understand, operate and trust.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="btn secondary" href="mailto:naveenkalapala1252@gmail.com">Get in touch <span>↗</span></a>
         </div>
-        <div class="hero-bg"></div>
-        <div class="floating-elements">
-            <div class="floating-element" style="width: 180px; height: 180px; top: 10%; left: 10%;"></div>
-            <div class="floating-element" style="width: 120px; height: 120px; top: 40%; left: 30%;"></div>
-            <div class="floating-element" style="width: 100px; height: 100px; top: 70%; left: 20%;"></div>
-            <div class="floating-element" style="width: 150px; height: 150px; top: 30%; left: 60%;"></div>
+        <div class="hero-meta"><span>✳ AWS & Kubernetes</span><span>✳ Observability</span><span>✳ Automation</span></div>
+      </div>
+      <aside class="hero-card reveal" aria-label="Engineering terminal illustration">
+        <div class="terminal-top"><div class="terminal-dots"><i></i><i></i><i></i></div><span class="terminal-label">production / overview</span></div>
+        <div class="terminal-body">
+          <div class="terminal-line"><span class="prompt">$</span><span class="key">whoami</span></div>
+          <div class="terminal-line"><span class="value">site-reliability-engineer</span></div>
+          <br>
+          <div class="terminal-line"><span class="prompt">→</span><span class="key">focus</span><span class="value">reliability, observability</span></div>
+          <div class="terminal-line"><span class="prompt">→</span><span class="key">platform</span><span class="value">aws / eks / kubernetes</span></div>
+          <div class="terminal-line"><span class="prompt">→</span><span class="key">telemetry</span><span class="value">metrics / logs / traces</span></div>
+          <div class="terminal-line"><span class="prompt">→</span><span class="key">status</span><span class="good">● operational</span></div>
         </div>
+        <div class="mini-chart" aria-label="Illustrative system activity bars"><i style="height:34%"></i><i style="height:55%"></i><i style="height:42%"></i><i style="height:72%"></i><i style="height:60%"></i><i style="height:84%"></i><i style="height:65%"></i><i style="height:92%"></i><i style="height:70%"></i><i style="height:78%"></i><i style="height:56%"></i><i style="height:88%"></i></div>
+        <div class="terminal-foot"><span>TELEMETRY / STREAM</span><span>VISUAL CONCEPT · NOT LIVE DATA</span></div>
+      </aside>
     </section>
 
-    <!-- About Section with Profile Image -->
-    <section class="about" id="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-img-container">
-                    <div class="about-img">
-                        <img src="Naveen Kalapala.jpg" alt="Naveen Kalapala">
-                    </div>
-                </div>
-                <div class="about-text">
-                    <h3>DevOps/SRE Engineer at Electronic Arts</h3>
-                    <p>I'm a DevOps/SRE Engineer currently working at Electronic Arts (EA) in Hyderabad, India. My focus is on reliability engineering, automation, and cloud infrastructure to ensure high-performance gaming experiences for millions of players worldwide.</p>
-                    <p>With a passion for gaming, systems performance, and cloud-native technologies, I specialize in building robust infrastructure that scales efficiently while maintaining peak performance and availability.</p>
-                    <p>My expertise includes cloud platforms, infrastructure as code, CI/CD pipelines, monitoring systems, and incident management for large-scale distributed systems.</p>
-                    <div class="social-icons">
-                        <a href="https://www.linkedin.com/in/naveen-kalapala" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://github.com/nkalapala12" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://gitlab.com/Naveenkalapala" target="_blank" title="GitLab"><i class="fab fa-gitlab"></i></a>
-                        <a href="https://x.com/lnwlfxx" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="https://www.instagram.com/lnwlfx/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="intro-strip"><div class="wrap strip-inner"><span class="strip-label">Working with</span><div class="strip-items"><span>Amazon EKS</span><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>Terraform</span><span>Python</span></div></div></div>
 
-    <!-- Experience Section -->
-    <section class="experience" id="experience">
-        <div class="container">
-            <h2 class="section-title">What I Do</h2>
-            <div class="experience-container">
-                <div class="experience-card">
-                    <div class="experience-icon">
-                        <i class="fas fa-server"></i>
-                    </div>
-                    <h3>Site Reliability Engineering</h3>
-                    <ul>
-                        <li>Monitor and maintain Airflow jobs and ETL pipelines</li>
-                        <li>Lead incident response and implement preventive measures</li>
-                        <li>Develop comprehensive runbooks and documentation</li>
-                        <li>Build observability frameworks for AWS/EKS environments</li>
-                        <li>Participate in 24/7 on-call rotations</li>
-                    </ul>
-                </div>
-                <div class="experience-card">
-                    <div class="experience-icon">
-                        <i class="fas fa-code-branch"></i>
-                    </div>
-                    <h3>DevOps Engineering</h3>
-                    <ul>
-                        <li>Design and maintain CI/CD pipelines</li>
-                        <li>Manage infrastructure as code with Terraform</li>
-                        <li>Automate deployments and configuration management</li>
-                        <li>Facilitate collaboration between dev and ops teams</li>
-                        <li>Implement GitOps workflows</li>
-                    </ul>
-                </div>
-                <div class="experience-card">
-                    <div class="experience-icon">
-                        <i class="fas fa-cloud"></i>
-                    </div>
-                    <h3>Cloud & Infrastructure</h3>
-                    <ul>
-                        <li>Optimize AWS costs across EC2, S3, and EBS</li>
-                        <li>Modernize legacy infrastructure for better performance</li>
-                        <li>Build Grafana dashboards for system observability</li>
-                        <li>Manage Kubernetes (EKS) environments</li>
-                        <li>Implement multi-cloud operations</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="section" id="about"><div class="wrap">
+      <div class="section-head reveal"><div><div class="eyebrow">01 / A LITTLE ABOUT ME</div><h2>Curiosity meets<br>operational thinking.</h2></div><p>I like understanding what happens beneath the surface — and building tools that make complex systems feel less complex.</p></div>
+      <div class="about-grid reveal">
+        <div class="about-aside"><div class="about-stamp">NK.</div><div><div class="eyebrow">ENGINEER · BUILDER · LEARNER</div><p class="mono">Based in India<br>Building for the cloud</p></div></div>
+        <div class="about-copy"><h3>Reliable infrastructure is a product — not just a collection of tools.</h3><p>My work spans Site Reliability Engineering, DevOps and Observability Engineering. I work with cloud-native platforms and distributed systems, helping teams move from scattered signals and reactive troubleshooting toward shared visibility and repeatable operations.</p><p>I'm especially interested in the practical side of observability: useful metrics, actionable alerts, centralized logs, traces that explain behaviour, and automation that gives engineers time back.</p><p>Outside day-to-day operations, I build small engineering projects to explore ideas, sharpen my understanding and turn recurring problems into reusable solutions.</p><div class="about-note">My approach: understand the failure mode, make the system observable, automate the repeatable parts, and document what the next engineer needs to know.</div></div>
+      </div>
+    </div></section>
 
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-container">
-                <div class="skill-category">
-                    <h3><i class="fas fa-cloud"></i> Cloud Platforms</h3>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>AWS</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 95%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-code"></i> Scripting & Languages</h3>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Python</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Bash/Shell</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 85%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-cogs"></i> IaC & Automation</h3>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Terraform</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 92%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Ansible</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 85%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-chart-line"></i> Monitoring & Observability</h3>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Prometheus</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 88%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Grafana</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-network-wired"></i> Orchestration</h3>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Kubernetes</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Airflow</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 85%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-tools"></i> Tools</h3>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>GitLab</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 95%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span>Oozie</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 80%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="section" id="impact"><div class="wrap">
+      <div class="section-head reveal"><div><div class="eyebrow">02 / OUTCOMES OVER TOOLING</div><h2>Engineering that<br>moves the needle.</h2></div><p>A few outcomes from observability, incident response and operational automation work.</p></div>
+      <div class="impact-grid reveal">
+        <div class="impact"><strong>~50%</strong><span>Reduction in log investigation time through centralized logging.</span></div>
+        <div class="impact"><strong>~35%</strong><span>Improvement in MTTA through clearer alert ownership and acknowledgement workflows.</span></div>
+        <div class="impact"><strong>60%</strong><span>Less dashboard duplication after moving teams toward shared Grafana dashboards.</span></div>
+        <div class="impact"><strong>48/day</strong><span>Manual SLA checks removed through workflow automation across three shifts.</span></div>
+      </div>
+      <p class="muted mono" style="font-size:10px;margin-top:14px">IMPACT FIGURES ARE APPROXIMATE WHERE INDICATED; BASED ON PROJECT MEASUREMENTS.</p>
+    </div></section>
 
-    <!-- Contact Section with Formspree Integration -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title">Get in Touch</h2>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Location</h3>
-                            <p>Hyderabad, Telangana, India</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Email</h3>
-                            <p>naveenkalapala1252@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Phone</h3>
-                            <p>+91 7036768646</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fab fa-linkedin-in"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>LinkedIn</h3>
-                            <p>linkedin.com/in/naveen-kalapala</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <h3>Send Me a Message</h3>
-                    <form id="contact-form" action="https://formspree.io/f/xnnvvvnj" method="POST">
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" required></textarea>
-                        </div>
-                        <button type="submit" class="btn submit-btn">Send Message</button>
-                    </form>
-                    
-                    <div class="form-status" id="form-status">
-                        <i class="fas fa-check-circle"></i>
-                        <h3>Message Sent Successfully!</h3>
-                        <p>Thank you for reaching out. I'll get back to you as soon as possible.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="section" id="work"><div class="wrap">
+      <div class="section-head reveal"><div><div class="eyebrow">03 / EXPERIENCE</div><h2>Where I focus<br>my energy.</h2></div><p>Production reliability, cloud-native infrastructure and the observability foundations that help teams operate with confidence.</p></div>
+      <article class="timeline reveal"><div class="timeline-date">CURRENT ROLE<br>HYDERABAD / INDIA</div><div><h3>Site Reliability / DevOps Engineer</h3><h4>Electronic Arts (EA)</h4><ul><li>Build and operate observability capabilities across AWS EKS environments using Prometheus, Grafana, Alertmanager, Loki and Tempo.</li><li>Support multiple engineering teams with shared dashboards, alert rules, availability probes and centralized telemetry.</li><li>Modernize metrics pipelines with Prometheus remote_write and Grafana Mimir, including retention-aware routing and metric filtering.</li><li>Develop automation and integrations that reduce operational toil, improve incident response and make service health easier to understand.</li></ul></div></article>
+      <article class="timeline reveal"><div class="timeline-date">PLATFORM ENGINEERING<br>SELECTED CONTRIBUTIONS</div><div><h3>Observability & Reliability Initiatives</h3><h4>Cross-team engineering work</h4><ul><li>Delivered shared observability patterns used across six engineering teams and multiple EKS clusters.</li><li>Built a Python / FastAPI exporter for metrics from 12+ AWS services, supporting 20+ dashboards.</li><li>Improved alert workflows with Slack notifications, ownership and acknowledgement tracking.</li><li>Automated recurring EMR SLA checks, removing 48 manual checks per day across three shifts.</li></ul></div></article>
+      <p class="muted" style="font-size:11px;margin-top:16px">Detailed employment dates and earlier roles can be added when confirmed; this page intentionally avoids guessing them.</p>
+    </div></section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-logo">Naveen<span>.</span></div>
-            <div class="footer-social">
-                <a href="https://www.linkedin.com/in/naveen-kalapala" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/nkalapala12" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://gitlab.com/Naveenkalapala" target="_blank" title="GitLab"><i class="fab fa-gitlab"></i></a>
-                <a href="https://x.com/lnwlfxx" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="https://www.instagram.com/lnwlfx/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-            </div>
-            <p class="copyright">Kowareta tsubasa demo sora o yume miru / 壊れた翼でも空を夢見る — Naveen Kalapala | DevOps & SRE Engineer</p>
-        </div>
-    </footer>
+    <section class="section" id="projects"><div class="wrap">
+      <div class="section-head reveal"><div><div class="eyebrow">04 / SELECTED PROJECTS</div><h2>Things I've<br>built & explored.</h2></div><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="observability">Observability</button><button class="filter" data-filter="automation">Automation</button><button class="filter" data-filter="infrastructure">Infrastructure</button></div></div>
+      <div class="project-grid">
+        <article class="project reveal" data-category="observability automation"><div class="project-visual"><div class="visual-window"><div class="visual-head"><i></i><i></i><i></i></div><div class="visual-row"><div class="visual-box"></div><div class="visual-box chart"></div><div class="visual-box"></div></div></div><span class="visual-tag">AI / RCA</span></div><div class="project-content"><div class="project-top"><h3>Alert Insight Bot</h3><a class="project-link" href="https://github.com/naveenkalapala/monitoring-demo/tree/main/observability/alert-insight-bot" target="_blank" rel="noreferrer" aria-label="Open Alert Insight Bot repository">↗</a></div><p>An AI-assisted incident investigation agent that connects alert context with Prometheus, Kubernetes and LLM-based analysis to help engineers investigate production signals faster.</p><div class="tags"><span>LangChain</span><span>Prometheus</span><span>Kubernetes</span><span>LLM</span><span>Slack</span></div></div></article>
+        <article class="project reveal" data-category="observability"><div class="project-visual"><div class="visual-window"><div class="visual-head"><i></i><i></i><i></i></div><div class="visual-row"><div class="visual-box chart"></div><div class="visual-box"></div></div></div><span class="visual-tag">GRAFANA</span></div><div class="project-content"><div class="project-top"><h3>Grafana Custom Plugin</h3><a class="project-link" href="https://github.com/naveenkalapala/grafana-custom-plugin" target="_blank" rel="noreferrer" aria-label="Open Grafana Custom Plugin repository">↗</a></div><p>A custom Grafana plugin project exploring tailored observability workflows and extending the Grafana experience beyond standard dashboards.</p><div class="tags"><span>Grafana</span><span>Plugin development</span><span>TypeScript</span></div></div></article>
+        <article class="project reveal" data-category="observability infrastructure"><div class="project-visual"><div class="visual-window"><div class="visual-head"><i></i><i></i><i></i></div><div class="visual-row"><div class="visual-box"></div><div class="visual-box chart"></div><div class="visual-box"></div></div></div><span class="visual-tag">METRICS</span></div><div class="project-content"><div class="project-top"><h3>Unified Observability Stack</h3><a class="project-link" href="https://github.com/naveenkalapala/unified-observability-stack" target="_blank" rel="noreferrer" aria-label="Open unified observability stack repository">↗</a></div><p>A Kubernetes-focused observability learning and implementation space covering metrics, logs and traces with a unified operational view.</p><div class="tags"><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>Tempo</span><span>Helm</span></div></div></article>
+        <article class="project reveal" data-category="infrastructure automation"><div class="project-visual"><div class="visual-window"><div class="visual-head"><i></i><i></i><i></i></div><div class="visual-row"><div class="visual-box"></div><div class="visual-box"></div><div class="visual-box chart"></div></div></div><span class="visual-tag">TERRAFORM</span></div><div class="project-content"><div class="project-top"><h3>Terraform EKS</h3><a class="project-link" href="https://github.com/naveenkalapala/terraform-eks" target="_blank" rel="noreferrer" aria-label="Open Terraform EKS repository">↗</a></div><p>Infrastructure-as-code work for provisioning AWS infrastructure with reusable Terraform modules and an EKS-focused platform foundation.</p><div class="tags"><span>Terraform</span><span>AWS</span><span>EKS</span><span>IaC</span></div></div></article>
+        <article class="project reveal" data-category="observability infrastructure"><div class="project-visual"><div class="visual-window"><div class="visual-head"><i></i><i></i><i></i></div><div class="visual-row"><div class="visual-box chart"></div><div class="visual-box"></div></div></div><span class="visual-tag">LOG PIPELINE</span></div><div class="project-content"><div class="project-top"><h3>Kubernetes Log Pipeline</h3><a class="project-link" href="https://github.com/naveenkalapala/k8s-loki-logging-demo" target="_blank" rel="noreferrer" aria-label="Open Kubernetes Loki logging repository">↗</a></div><p>Hands-on work around collecting, processing and querying Kubernetes logs with a Loki-based centralized logging workflow.</p><div class="tags"><span>Kubernetes</span><span>Loki</span><span>Grafana Alloy</span></div></div></article>
+        <article class="project reveal" data-category="observability"><div class="project-visual"><div class="visual-window"><div class="visual-head"><i></i><i></i><i></i></div><div class="visual-row"><div class="visual-box"></div><div class="visual-box chart"></div></div></div><span class="visual-tag">TRACING</span></div><div class="project-content"><div class="project-top"><h3>Distributed Tracing Demo</h3><a class="project-link" href="https://github.com/naveenkalapala/k8s-tracing-demo" target="_blank" rel="noreferrer" aria-label="Open tracing demo repository">↗</a></div><p>A practical Kubernetes tracing project exploring request flow visibility and distributed tracing concepts with Tempo.</p><div class="tags"><span>OpenTelemetry</span><span>Tempo</span><span>Kubernetes</span></div></div></article>
+      </div>
+    </div></section>
 
-    <script>
-        // Theme Toggle
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = themeToggle.querySelector('i');
-        
-        // Check for saved theme preference
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-            document.body.classList.add('dark-mode');
-            themeIcon.classList.remove('fa-moon');
-            themeIcon.classList.add('fa-sun');
-        }
-        
-        themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-            
-            if (document.body.classList.contains('dark-mode')) {
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                themeIcon.classList.remove('fa-sun');
-                themeIcon.classList.add('fa-moon');
-                localStorage.setItem('theme', 'light');
-            }
-        });
-        
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const navLinks = document.querySelector('.nav-links');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            mobileMenuBtn.querySelector('i').classList.toggle('fa-bars');
-            mobileMenuBtn.querySelector('i').classList.toggle('fa-times');
-        });
-        
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
-                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
-            });
-        });
-        
-        // Scroll Animation
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-        
-        document.querySelectorAll('section, .experience-card, .skill-category').forEach((el) => {
-            el.classList.add('hidden');
-            observer.observe(el);
-        });
-        
-        // Sticky Header
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            header.classList.toggle('sticky', window.scrollY > 50);
-        });
-        
-        // Floating elements animation
-        document.querySelectorAll('.floating-element').forEach(element => {
-            const randomDuration = 15 + Math.random() * 15;
-            element.style.animationDuration = `${randomDuration}s`;
-        });
-        
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    window.scrollTo({
-                        top: target.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-        
-        // Initialize page with fade-in effect
-        document.addEventListener('DOMContentLoaded', () => {
-            document.body.classList.add('fade-in');
-        });
-        
-        // Form submission with Formspree
-        const contactForm = document.getElementById('contact-form');
-        const formStatus = document.getElementById('form-status');
-        
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            // Show loading state
-            const submitBtn = contactForm.querySelector('.submit-btn');
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            submitBtn.disabled = true;
-            
-            try {
-                const formData = new FormData(contactForm);
-                const response = await fetch(contactForm.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-                
-                if (response.ok) {
-                    // Show success message
-                    formStatus.classList.add('active');
-                    contactForm.reset();
-                    
-                    // Hide success message after 5 seconds
-                    setTimeout(() => {
-                        formStatus.classList.remove('active');
-                    }, 5000);
-                } else {
-                    const data = await response.json();
-                    if (data.errors) {
-                        alert(data.errors.map(error => error.message).join(", "));
-                    } else {
-                        alert("Oops! There was a problem submitting your form");
-                    }
-                }
-            } catch (error) {
-                alert("Oops! There was a problem submitting your form");
-            } finally {
-                // Reset button
-                submitBtn.innerHTML = 'Send Message';
-                submitBtn.disabled = false;
-            }
-        });
-    </script>
+    <section class="section" id="lab"><div class="wrap">
+      <div class="section-head reveal"><div><div class="eyebrow">05 / ENGINEERING LAB</div><h2>Make the invisible<br>understandable.</h2></div><p>A tiny interactive incident walkthrough — a simplified example of how I think about alert investigation.</p></div>
+      <div class="demo-shell reveal">
+        <div class="demo-intro"><div class="eyebrow">INTERACTIVE DEMO / 001</div><h3>Investigate a TargetDown alert.</h3><p>Run a simulated investigation. The demo walks through alert context, target health, recent signals and a possible next action. It uses static sample data — it does not connect to a live cluster.</p><button class="btn primary" id="run-investigation">Run investigation <span>→</span></button></div>
+        <div class="demo-console"><div class="console-head"><span>incident-lab / sample-run</span><span id="demo-state">IDLE</span></div><div class="console-output" id="console-output">Ready when you are.
+ 
+$ incident investigate --alert TargetDown
+Waiting for operator input... <span class="console-cursor"></span></div></div>
+      </div>
+      <div style="height:22px"></div>
+      <div class="architecture reveal"><div class="eyebrow">OBSERVABILITY PIPELINE / CONCEPTUAL</div><div class="arch-flow" style="margin-top:22px"><div class="arch-node"><strong>Applications</strong><small>services · pods</small></div><div class="arch-node"><strong>Collection</strong><small>exporters · Alloy</small></div><div class="arch-node"><strong>Storage</strong><small>Prometheus · Loki</small></div><div class="arch-node"><strong>Analysis</strong><small>Grafana · alerts</small></div><div class="arch-node"><strong>Response</strong><small>on-call · RCA</small></div></div><p class="arch-note">A useful observability system is a feedback loop: collect the right signals, retain them with intent, connect symptoms to context, and help the right engineer take the next action.</p></div>
+    </div></section>
+
+    <section class="section" id="toolkit"><div class="wrap">
+      <div class="section-head reveal"><div><div class="eyebrow">06 / TOOLKIT</div><h2>The tools behind<br>the work.</h2></div><p>Technologies I use across infrastructure, reliability, telemetry and automation.</p></div>
+      <div class="skill-grid reveal">
+        <div class="skill-card"><h3>Cloud & Infrastructure</h3><p><span>AWS</span> · EC2 · S3 · IAM · EKS · CloudWatch</p></div>
+        <div class="skill-card"><h3>Containers & Platform</h3><p><span>Kubernetes</span> · Docker · Helm · Linux</p></div>
+        <div class="skill-card"><h3>Metrics & Alerting</h3><p><span>Prometheus</span> · Grafana · Mimir · Alertmanager · Exporters</p></div>
+        <div class="skill-card"><h3>Logs & Traces</h3><p><span>Loki</span> · Grafana Alloy · Tempo · OpenTelemetry</p></div>
+        <div class="skill-card"><h3>Infrastructure as Code</h3><p><span>Terraform</span> · Ansible · GitLab CI/CD · GitHub</p></div>
+        <div class="skill-card"><h3>Programming & Automation</h3><p><span>Python</span> · FastAPI · Bash · REST APIs</p></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="now"><div class="wrap">
+      <div class="section-head reveal"><div><div class="eyebrow">07 / CURRENT CURIOSITIES</div><h2>Always learning.<br>Always shipping.</h2></div><p>Some of the areas I'm actively exploring and turning into practical engineering knowledge.</p></div>
+      <div class="learning-grid reveal">
+        <article class="learning-card"><div class="eyebrow">01 / METRICS</div><h3>Prometheus internals & design</h3><p>Scraping, relabeling, cardinality, PromQL, remote_write and long-term metrics architecture.</p></article>
+        <article class="learning-card"><div class="eyebrow">02 / AI FOR OPERATIONS</div><h3>AI-assisted root cause analysis</h3><p>Connecting alert context, telemetry and platform APIs to reduce the manual effort in incident investigation.</p></article>
+        <article class="learning-card"><div class="eyebrow">03 / PLATFORM</div><h3>Reusable Kubernetes foundations</h3><p>Improving repeatability through Terraform modules, Helm-based deployment patterns and clear platform defaults.</p></article>
+        <article class="learning-card"><div class="eyebrow">04 / OBSERVABILITY</div><h3>Signal quality & cost</h3><p>Choosing useful telemetry, controlling metric cardinality and balancing retention, query performance and ingestion cost.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="contact"><div class="wrap"><div class="contact-panel reveal"><div><div class="eyebrow">HAVE A GOOD PROBLEM?</div><h2>Let's make systems<br>work better.</h2><p>Interested in reliability engineering, cloud-native platforms, observability or building useful tools? I'd be glad to connect.</p></div><a class="btn" href="mailto:naveenkalapala1252@gmail.com">Say hello ↗</a></div></div></section>
+  </main>
+
+  <footer><div class="wrap footer-row"><span>© <span id="year"></span> Naveen Kalapala · Built with curiosity and care.</span><div class="footer-links"><a href="https://github.com/naveenkalapala" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/naveen-kalapala/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://gitlab.com/Naveenkalapala" target="_blank" rel="noreferrer">GitLab ↗</a><a href="mailto:naveenkalapala1252@gmail.com">Email ↗</a></div></div></footer>
+
+  <script>
+    const root=document.documentElement;
+    const themeToggle=document.getElementById('theme-toggle');
+    const savedTheme=localStorage.getItem('portfolio-theme');
+    if(savedTheme){root.dataset.theme=savedTheme;themeToggle.textContent=savedTheme==='dark'?'☼':'◐'}
+    themeToggle.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;localStorage.setItem('portfolio-theme',next);themeToggle.textContent=next==='dark'?'☼':'◐'});
+    const menu=document.getElementById('menu-toggle'),nav=document.getElementById('navlinks');
+    menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+    const progress=document.getElementById('scroll-progress');
+    window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%'},{passive:true});
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));button.classList.add('active');const filter=button.dataset.filter;document.querySelectorAll('.project').forEach(card=>{card.hidden=filter!=='all'&&!card.dataset.category.split(' ').includes(filter)})}));
+    const runButton=document.getElementById('run-investigation'),output=document.getElementById('console-output'),state=document.getElementById('demo-state');
+    const steps=[['$ incident investigate --alert TargetDown',''],['[1/4] Alert received: scrape target is unavailable.','warn'],['[2/4] Target labels: job="api-service", namespace="production".',''],['[3/4] Sample signal: last successful scrape was 6m ago; endpoint check is failing.','warn'],['[4/4] Correlation: recent deployment detected in the sample timeline.',''],['',''],['ASSESSMENT: investigate service readiness, pod events and endpoint reachability.','ok'],['NEXT ACTION: inspect rollout health and compare the target endpoint from inside the cluster.','ok'],['',''],['Note: simulated output only — no live systems queried.','']];
+    runButton.addEventListener('click',()=>{runButton.disabled=true;runButton.textContent='Investigating…';state.textContent='RUNNING';output.textContent='';let index=0;const render=()=>{if(index>=steps.length){state.textContent='COMPLETE';runButton.disabled=false;runButton.innerHTML='Run again <span>↻</span>';return}const [line,kind]=steps[index++];const row=document.createElement('div');row.textContent=line; if(kind)row.className=kind;output.appendChild(row);setTimeout(render,380)};render()});
+  </script>
 </body>
 </html>
