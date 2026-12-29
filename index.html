@@ -33,6 +33,56 @@
     @media(max-width:850px){.hero{grid-template-columns:1fr;gap:36px;padding-top:72px}.hero-card{max-width:560px;justify-content:flex-start}.about-grid{grid-template-columns:1fr;gap:25px}.about-aside{display:flex;align-items:center;gap:24px}.about-stamp{width:115px;height:115px;font-size:36px;margin:0}.impact-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:150px 1fr}.demo-shell{grid-template-columns:1fr}.demo-intro{border-right:0;border-bottom:1px solid var(--line)}.skill-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:640px){.wrap{width:min(100% - 32px,1120px)}.nav{height:66px}.menu{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);padding:18px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.navlinks.open{display:flex}.availability{display:none}.hero{padding:65px 0 58px;min-height:0}.hero h1{font-size:clamp(52px,15vw,76px)}.hero-copy{font-size:16px}.hero-meta{gap:12px;font-size:9px}.section{padding:78px 0}.section-head{display:block;margin-bottom:30px}.section-head p{margin-top:16px}.project-grid,.learning-grid{grid-template-columns:1fr}.project-visual{height:180px}.impact-grid{gap:8px}.impact{padding:18px 14px}.impact strong{font-size:34px}.timeline{grid-template-columns:1fr;gap:8px;padding:24px 0}.arch-flow{grid-template-columns:1fr}.arch-arrow{transform:rotate(90deg)}.skill-grid{grid-template-columns:1fr}.contact-panel{padding:30px 24px;display:block}.contact-panel .btn{margin-top:12px}.footer-row{align-items:flex-start;flex-direction:column}.about-aside{align-items:center}.about-stamp{width:88px;height:88px;font-size:28px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  
+    /* Editorial portfolio refresh */
+    .hero{position:relative;isolation:isolate;min-height:700px;padding-top:112px;padding-bottom:104px;grid-template-columns:1.18fr .82fr;gap:68px}
+    .hero:before{content:"";display:block!important;position:absolute;z-index:-1;inset:28px -5vw 20px;border-radius:24px;background:radial-gradient(ellipse at 78% 42%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 48%),linear-gradient(90deg,transparent 49.9%,color-mix(in srgb,var(--line) 48%,transparent) 50%,transparent 50.1%),linear-gradient(0deg,transparent 49.9%,color-mix(in srgb,var(--line) 48%,transparent) 50%,transparent 50.1%);background-size:auto,48px 48px,48px 48px;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 88%,transparent)}
+    .hero:after{content:"SRE / 001";display:block!important;position:absolute;z-index:-1;right:2%;top:10%;font:500 clamp(54px,8vw,110px)/1 var(--mono);letter-spacing:-.1em;color:color-mix(in srgb,var(--muted) 9%,transparent);writing-mode:vertical-rl}
+    .hero h1{font-size:clamp(64px,8.6vw,108px);line-height:.91;letter-spacing:-.085em;margin:24px 0 28px;max-width:760px}
+    .hero-copy{font-size:17px;max-width:560px}
+    .eyebrow{letter-spacing:.19em}
+    .hero-socials{gap:9px}.hero-socials a{min-width:0;min-height:42px;padding:9px 12px;border-radius:8px;font-size:12px;gap:8px;background:color-mix(in srgb,var(--surface) 88%,transparent)}
+    .hero-socials svg,.hero-socials img{width:18px;height:18px;flex-basis:18px}
+    .btn{border-radius:8px;padding:13px 19px}
+    .hero-card{display:block;padding:25px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 28px 90px rgba(0,0,0,.10);max-width:470px;margin-left:auto;overflow:hidden}
+    .profile-card-top,.profile-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font:9px var(--mono);letter-spacing:.1em;color:var(--muted)}
+    .profile-status{display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+    .profile-status i{width:7px;height:7px;border-radius:50%;background:#65a879;box-shadow:0 0 0 4px color-mix(in srgb,#65a879 15%,transparent)}
+    .profile-card-main{display:flex;align-items:center;gap:20px;padding:30px 0 26px}
+    .profile-photo{width:116px;border:0;box-shadow:0 12px 34px rgba(0,0,0,.16)}
+    .profile-caption{gap:7px;letter-spacing:.045em}
+    .profile-caption strong{font:800 19px var(--display);letter-spacing:-.045em;color:var(--ink);text-transform:none}
+    .profile-caption span{font-size:9px}
+    .profile-card-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .profile-card-bottom div{display:flex;flex-direction:column;gap:4px}
+    .profile-card-bottom strong{font:800 25px var(--display);letter-spacing:-.07em;color:var(--accent)}
+    .profile-card-bottom span{font:9px/1.4 var(--mono);color:var(--muted)}
+    .profile-card-foot{padding-top:17px;font-size:8px;letter-spacing:.06em}
+    .intro-strip{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .strip-items{gap:30px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+    .section{padding:124px 0}
+    .section-head{margin-bottom:54px}
+    .section-head h2{font-size:clamp(38px,5.4vw,62px);letter-spacing:-.07em}
+    .impact{border-radius:12px;padding:28px 24px;transition:transform .22s,border-color .22s}
+    .impact:hover,.skill-card:hover,.learning-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+    .impact strong{font-size:48px}
+    .project-grid{gap:20px}
+    .project{border-radius:14px}
+    .project-visual{height:240px}
+    .project-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.34));pointer-events:none}
+    .project-content{padding:25px}
+    .project-top h3{font-size:22px}
+    .project-content p{min-height:86px;line-height:1.75}
+    .tags span{border-radius:5px}
+    .timeline{grid-template-columns:205px 1fr;gap:48px;padding:36px 0}
+    .timeline h3{font-size:24px}
+    .skill-card,.learning-card{border-radius:12px;transition:transform .22s,border-color .22s}
+    .architecture,.demo-shell{border-radius:14px}
+    .contact-panel{border-radius:16px;padding:58px}
+    .footer-row{font:10px var(--mono);letter-spacing:.04em}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:36px;padding-top:82px}.hero-card{margin-left:0}.hero:after{right:4%;top:7%}.timeline{grid-template-columns:150px 1fr;gap:28px}}
+    @media(max-width:640px){.hero{padding:62px 0 58px;min-height:0}.hero:before{inset:12px -12px 0;background-size:auto,32px 32px,32px 32px}.hero:after{font-size:48px;top:4%}.hero h1{font-size:clamp(58px,16vw,82px)}.hero-card{padding:19px;border-radius:14px}.profile-card-main{gap:14px;padding:23px 0}.profile-photo{width:90px}.profile-card-bottom strong{font-size:21px}.profile-card-foot{font-size:7px}.section{padding:82px 0}.project-visual{height:195px}.project-content p{min-height:0}.timeline{grid-template-columns:1fr;gap:8px}.contact-panel{padding:32px 24px}}
+
   </style>
 </head>
 <body>
@@ -70,9 +120,18 @@
         </nav>
         <div class="hero-meta"><span>✳ AWS & Kubernetes</span><span>✳ Observability</span><span>✳ Automation</span></div>
       </div>
-      <aside class="hero-card reveal" aria-label="Naveen Kalapala profile photo">
-        <img class="profile-photo" src="assets/naveen-profile.jpg" alt="Portrait of Naveen Kalapala">
-        <div class="profile-caption"><span>Naveen Kalapala</span><span>Site Reliability Engineer</span><span>Observability · Cloud · Automation</span></div>
+      <aside class="hero-card reveal" aria-label="Naveen Kalapala engineering profile">
+        <div class="profile-card-top"><span class="mono">ENGINEER PROFILE / 001</span><span class="profile-status"><i></i> BUILDING</span></div>
+        <div class="profile-card-main">
+          <img class="profile-photo" src="assets/naveen-profile.jpg" alt="Portrait of Naveen Kalapala">
+          <div class="profile-caption"><strong>Naveen Kalapala</strong><span>Site Reliability Engineer</span><span>Electronic Arts · India</span></div>
+        </div>
+        <div class="profile-card-bottom">
+          <div><strong>15</strong><span>EKS clusters</span></div>
+          <div><strong>79%</strong><span>less metric ingestion</span></div>
+          <div><strong>50%</strong><span>faster log investigations</span></div>
+        </div>
+        <div class="profile-card-foot mono"><span>FOCUS: OBSERVABILITY / PLATFORM / AUTOMATION</span><span>● SYSTEMS THINKING</span></div>
       </aside>
     </section>
 
