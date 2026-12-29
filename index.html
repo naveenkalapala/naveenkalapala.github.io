@@ -83,6 +83,61 @@
     @media(max-width:850px){.hero{grid-template-columns:1fr;gap:36px;padding-top:82px}.hero-card{margin-left:0}.hero:after{right:4%;top:7%}.timeline{grid-template-columns:150px 1fr;gap:28px}}
     @media(max-width:640px){.hero{padding:62px 0 58px;min-height:0}.hero:before{inset:12px -12px 0;background-size:auto,32px 32px,32px 32px}.hero:after{font-size:48px;top:4%}.hero h1{font-size:clamp(58px,16vw,82px)}.hero-card{padding:19px;border-radius:14px}.profile-card-main{gap:14px;padding:23px 0}.profile-photo{width:90px}.profile-card-bottom strong{font-size:21px}.profile-card-foot{font-size:7px}.section{padding:82px 0}.project-visual{height:195px}.project-content p{min-height:0}.timeline{grid-template-columns:1fr;gap:8px}.contact-panel{padding:32px 24px}}
 
+  
+    /* Bespoke project case-study previews */
+    .project-visual.case-visual{height:270px;padding:18px 20px 32px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+    .case-visual:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px}
+    .case-index{position:absolute;left:22px;bottom:12px;font:8px var(--mono);letter-spacing:.13em;color:rgba(255,255,255,.55)}
+    .case-window,.grafana-frame,.stack-board,.terraform-window{width:min(100%,490px);border:1px solid rgba(255,255,255,.14);border-radius:9px;background:#0b1110;color:#e8eee9;box-shadow:0 18px 45px rgba(0,0,0,.35);overflow:hidden}
+    .case-window{padding:12px 14px}
+    .case-window-head,.case-window-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font:8px var(--mono);color:#87968c;letter-spacing:.04em}
+    .case-dots{display:flex;gap:4px}.case-dots i{width:5px;height:5px;border-radius:50%;background:#66766a}
+    .case-live{color:#83c99a}
+    .case-alert{display:flex;align-items:center;gap:9px;margin:12px 0;padding:9px;background:#18211d;border:1px solid #35463b;border-radius:5px}
+    .case-alert-icon{width:21px;height:21px;display:grid;place-items:center;border-radius:50%;background:#633c24;color:#ffc18a;font:700 12px var(--mono)}
+    .case-alert div{display:flex;flex-direction:column;line-height:1.35;flex:1}.case-alert b{font:600 11px var(--mono)}.case-alert small{font:8px var(--mono);color:#93a398}
+    .case-firing{font:8px var(--mono);color:#ffb17d;background:#39271e;padding:4px 6px;border-radius:3px}
+    .case-ai-layout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .case-checks,.case-summary{background:#111a16;border:1px solid #26372d;border-radius:5px;padding:9px}
+    .case-mini-label{display:block;font:7px var(--mono);letter-spacing:.09em;color:#82988a;margin-bottom:8px}
+    .case-checks div{display:flex;align-items:center;gap:5px;font:8px var(--mono);padding:4px 0;color:#d7e2d9;border-top:1px solid rgba(255,255,255,.05)}
+    .case-checks div b{margin-left:auto;font-size:7px;color:#8dc99d}.case-checks div:nth-child(3) b{color:#f2ae78}
+    .check-ok,.check-warn{font-style:normal;width:12px;height:12px;display:grid;place-items:center;border-radius:50%;font-size:8px;background:#1b3b2b;color:#92d4a7}.check-warn{background:#49301e;color:#ffb77e}
+    .case-summary strong{font:600 9px var(--sans);display:block;color:#eaf3eb}.case-summary p{font:7px/1.45 var(--mono);color:#91a095;margin:5px 0 8px}.case-progress{height:3px;background:#26372d;border-radius:4px;overflow:hidden}.case-progress i{display:block;width:68%;height:100%;background:#8fcba0}.case-summary small{display:block;margin-top:6px;font:7px var(--mono);color:#91a095}
+    .case-window-foot{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.09);font-size:7px}
+    .case-ai{background:radial-gradient(ellipse at 50% 50%,#1a3527,#07100d 75%)}
+    .case-grafana{background:radial-gradient(ellipse at 50% 40%,#243044,#101725 72%)}
+    .grafana-frame{padding:13px;background:#101722;border-color:#344052}
+    .grafana-top,.grafana-chart-head,.grafana-legend{display:flex;justify-content:space-between;gap:8px;font:7px var(--mono);letter-spacing:.04em;color:#aab7c8}
+    .grafana-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+    .grafana-stats div{padding:9px 8px;background:#182332;border:1px solid #29394b;border-radius:4px;display:flex;flex-direction:column;gap:3px}
+    .grafana-stats small{font:6px var(--mono);color:#9aaabe;white-space:nowrap}.grafana-stats b{font:700 20px var(--display);letter-spacing:-.06em;color:#f1f5f8}.grafana-stats b span{font:9px var(--mono);margin-left:2px}.grafana-stats em{font:7px var(--mono);font-style:normal;color:#e7ad73}.grafana-stats em.good{color:#83c99a}
+    .grafana-chart-head{padding:8px 0 6px;border-top:1px solid #2a394b;color:#a8b8ca}
+    .grafana-chart{height:57px;display:flex;align-items:end;gap:4px;padding:6px 5px 0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 17px,#293747 18px)}
+    .grafana-chart i{flex:1;background:linear-gradient(0deg,#315f7d,#78b6d0);border-radius:2px 2px 0 0;opacity:.9}
+    .grafana-legend{font-size:6px;padding-top:6px;color:#8ca2b5}
+    .case-stack{background:radial-gradient(ellipse at 50% 48%,#253b36,#0b1515 75%)}
+    .stack-board{padding:12px 14px;background:#0c1717;border-color:#29423c}
+    .stack-board-head{display:flex;justify-content:space-between;font:7px var(--mono);letter-spacing:.1em;color:#9bb7a9}
+    .stack-sources{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 7px}
+    .stack-sources div,.stack-engines div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px;background:#142522;border:1px solid #29443a;border-radius:4px}
+    .stack-sources b{font-size:13px;color:#9bceb0}.stack-sources strong,.stack-engines strong{font:600 8px var(--sans);color:#e0ece4}.stack-sources small,.stack-engines small{font:6px var(--mono);color:#8aa397}
+    .stack-connector,.stack-arrow{text-align:center;font:7px var(--mono);letter-spacing:.07em;color:#7fa991;padding:5px}
+    .stack-engines{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+    .stack-engines div{padding:9px 3px;background:#182a24}
+    .stack-arrow{padding:6px;color:#9fc7ac}
+    .stack-grafana{display:flex;align-items:center;justify-content:center;gap:7px;padding:8px;background:#213b2c;border:1px solid #477657;border-radius:4px}
+    .stack-grafana b{font-size:14px;color:#a9d7b6}.stack-grafana strong{font:700 10px var(--display);color:#f1f7f2}.stack-grafana small{font:6px var(--mono);color:#b0cbb8}
+    .case-terraform{background:radial-gradient(ellipse at 50% 45%,#2c2b20,#11120e 75%)}
+    .terraform-window{background:#11130f;border-color:#49442d;padding:12px 14px}
+    .terraform-head{display:flex;justify-content:space-between;font:7px var(--mono);letter-spacing:.06em;color:#c5b98b;padding-bottom:8px;border-bottom:1px solid #393a2b}
+    .terraform-head span:last-child{color:#9fc9a6}
+    .terraform-code{padding:8px 0;font:8px/1.7 var(--mono);color:#d5ded4}
+    .terraform-code div{display:flex;gap:13px}.terraform-code i{width:13px;text-align:right;color:#626b5d;font-style:normal}.terraform-code b{color:#c4a9e8;font-weight:500}.terraform-code em{color:#a6d59b;font-style:normal}
+    .terraform-result{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;background:#1a2419;border:1px solid #344b30;border-radius:4px;font:7px var(--mono);color:#9eac9a}
+    .terraform-result b{color:#e3eee0}.terraform-result strong{color:#9bd49c;font-size:7px;white-space:nowrap}
+    @media(max-width:640px){.project-visual.case-visual{height:235px;padding:14px 12px 30px}.case-window{padding:9px}.case-index{left:14px;bottom:10px}.grafana-frame{padding:10px}.grafana-stats b{font-size:17px}.stack-board{padding:10px}.terraform-window{padding:10px}.terraform-code{font-size:7px}}
+
   </style>
 </head>
 <body>
@@ -166,11 +221,59 @@
     <section class="section" id="projects"><div class="wrap">
       <div class="section-head reveal"><div><div class="eyebrow">04 / SELECTED PROJECTS</div><h2>Things I've<br>built & explored.</h2></div><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="observability">Observability</button><button class="filter" data-filter="automation">Automation</button><button class="filter" data-filter="infrastructure">Infrastructure</button></div></div>
       <div class="project-grid">
-        <article class="project reveal" data-category="observability automation"><div class="project-visual"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="AI incident investigation dashboard concept showing alert status, diagnostic checks and an RCA summary" loading="lazy"></div><div class="project-content"><div class="project-top"><h3>Alert Insight Bot</h3><a class="project-link" href="https://github.com/naveenkalapala/monitoring-demo/tree/main/observability/alert-insight-bot" target="_blank" rel="noreferrer" aria-label="Open Alert Insight Bot repository">↗</a></div><p>An AI-powered RCA agent built with Python, LangChain and LLMs, integrating Prometheus, Alertmanager, Kubernetes APIs and Slack. It includes seven read-only diagnostic tools for pod health, container restarts, Kubernetes events, application logs, node conditions, HPA status and Prometheus metrics, plus firing/resolved alert lifecycle handling and threaded investigation reports.</p><div class="tags"><span>LangChain</span><span>Prometheus</span><span>Kubernetes</span><span>LLM</span><span>Slack</span></div></div></article>
-        <article class="project reveal" data-category="observability"><div class="project-visual"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Grafana-style metrics dashboard concept with custom metric cards and a request-rate chart" loading="lazy"></div><div class="project-content"><div class="project-top"><h3>Grafana Custom Plugin</h3><a class="project-link" href="https://github.com/naveenkalapala/grafana-custom-plugin" target="_blank" rel="noreferrer" aria-label="Open Grafana Custom Plugin repository">↗</a></div><p>A custom Grafana panel plugin built with React and TypeScript, featuring Animated Counter, Metric Card and Flip Counter visualizations for Prometheus metrics, with configurable thresholds, trend indicators, sparklines, auto-refresh animations, prefixes and units. Packaged for Kubernetes-based Grafana using ConfigMaps, Helm and Grafana plugin settings.</p><div class="tags"><span>Grafana</span><span>Plugin development</span><span>TypeScript</span></div></div></article>
-        <article class="project reveal" data-category="observability infrastructure"><div class="project-visual"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="Kubernetes observability architecture concept connecting metrics, logs and traces" loading="lazy"></div><div class="project-content"><div class="project-top"><h3>Unified Observability Stack</h3><a class="project-link" href="https://github.com/naveenkalapala/unified-observability-stack" target="_blank" rel="noreferrer" aria-label="Open unified observability stack repository">↗</a></div><p>A Kubernetes-focused observability learning and implementation space covering metrics, logs and traces with a unified operational view.</p><div class="tags"><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>Tempo</span><span>Helm</span></div></div></article>
-        <article class="project reveal" data-category="infrastructure automation"><div class="project-visual"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1200&amp;q=82" alt="AWS EKS infrastructure architecture concept with VPC, availability zones and worker nodes" loading="lazy"></div><div class="project-content"><div class="project-top"><h3>Terraform EKS</h3><a class="project-link" href="https://github.com/naveenkalapala/terraform-eks" target="_blank" rel="noreferrer" aria-label="Open Terraform EKS repository">↗</a></div><p>Infrastructure-as-code work for provisioning AWS infrastructure with reusable Terraform modules and an EKS-focused platform foundation.</p><div class="tags"><span>Terraform</span><span>AWS</span><span>EKS</span><span>IaC</span></div></div></article>
-
+        <article class="project reveal" data-category="observability automation">
+          <div class="project-visual case-visual case-ai" aria-label="Illustrative AI incident investigation interface">
+            <div class="case-window">
+              <div class="case-window-head"><span class="case-dots"><i></i><i></i><i></i></span><span>incident / investigation</span><span class="case-live">● LIVE</span></div>
+              <div class="case-alert"><span class="case-alert-icon">!</span><div><b>TargetDown</b><small>production / api-service</small></div><span class="case-firing">FIRING</span></div>
+              <div class="case-ai-layout">
+                <div class="case-checks"><span class="case-mini-label">DIAGNOSTIC CHECKS</span><div><i class="check-ok">✓</i> Pod health <b>OK</b></div><div><i class="check-warn">!</i> Endpoint probe <b>FAIL</b></div><div><i class="check-ok">✓</i> Node status <b>OK</b></div><div><i class="check-ok">✓</i> HPA status <b>OK</b></div></div>
+                <div class="case-summary"><span class="case-mini-label">AI INVESTIGATION</span><strong>Potential endpoint issue</strong><p>Correlating scrape failure with recent workload signals…</p><div class="case-progress"><i></i></div><small>7 diagnostic tools available</small></div>
+              </div>
+              <div class="case-window-foot"><span>ALERTMANAGER → RCA AGENT → SLACK</span><span>READ-ONLY</span></div>
+            </div>
+            <span class="case-index">01 / AI FOR OPERATIONS</span>
+          </div>
+          <div class="project-content"><div class="project-top"><h3>Alert Insight Bot</h3><a class="project-link" href="https://github.com/naveenkalapala/monitoring-demo/tree/main/observability/alert-insight-bot" target="_blank" rel="noreferrer" aria-label="Open Alert Insight Bot repository">↗</a></div><p>An AI-powered RCA agent built with Python, LangChain and LLMs, integrating Prometheus, Alertmanager, Kubernetes APIs and Slack. It includes seven read-only diagnostic tools for pod health, container restarts, Kubernetes events, application logs, node conditions, HPA status and Prometheus metrics, plus firing/resolved alert lifecycle handling and threaded investigation reports.</p><div class="tags"><span>LangChain</span><span>Prometheus</span><span>Kubernetes</span><span>LLM</span><span>Slack</span></div></div>
+        </article>
+        <article class="project reveal" data-category="observability">
+          <div class="project-visual case-visual case-grafana" aria-label="Illustrative custom Grafana metrics panel interface">
+            <div class="grafana-frame">
+              <div class="grafana-top"><span>▦  OBSERVABILITY / OVERVIEW</span><span>LAST 1H　⌄</span></div>
+              <div class="grafana-stats"><div><small>REQUEST RATE</small><b>2.84k</b><em>↗ 12.8%</em></div><div><small>ERROR RATE</small><b>0.12%</b><em class="good">↓ 0.04%</em></div><div><small>P95 LATENCY</small><b>184<span>ms</span></b><em>↘ 8.2%</em></div></div>
+              <div class="grafana-chart-head"><span>REQUESTS / SECOND</span><span>● LIVE METRICS</span></div>
+              <div class="grafana-chart"><i style="height:30%"></i><i style="height:43%"></i><i style="height:36%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:68%"></i><i style="height:57%"></i><i style="height:75%"></i><i style="height:62%"></i><i style="height:86%"></i><i style="height:70%"></i><i style="height:94%"></i><i style="height:78%"></i><i style="height:88%"></i><i style="height:69%"></i><i style="height:82%"></i></div>
+              <div class="grafana-legend"><span>— request volume</span><span>THRESHOLD: 3.2K</span></div>
+            </div>
+            <span class="case-index">02 / CUSTOM VISUALIZATION</span>
+          </div>
+          <div class="project-content"><div class="project-top"><h3>Grafana Custom Plugin</h3><a class="project-link" href="https://github.com/naveenkalapala/grafana-custom-plugin" target="_blank" rel="noreferrer" aria-label="Open Grafana Custom Plugin repository">↗</a></div><p>A custom Grafana panel plugin built with React and TypeScript, featuring Animated Counter, Metric Card and Flip Counter visualizations for Prometheus metrics, with configurable thresholds, trend indicators, sparklines, auto-refresh animations, prefixes and units. Packaged for Kubernetes-based Grafana using ConfigMaps, Helm and Grafana plugin settings.</p><div class="tags"><span>Grafana</span><span>Plugin development</span><span>TypeScript</span></div></div>
+        </article>
+        <article class="project reveal" data-category="observability infrastructure">
+          <div class="project-visual case-visual case-stack" aria-label="Illustrative Kubernetes observability architecture">
+            <div class="stack-board">
+              <div class="stack-board-head"><span>PLATFORM TELEMETRY</span><span>END-TO-END SIGNALS</span></div>
+              <div class="stack-sources"><div><b>◈</b><strong>Applications</strong><small>Services · Pods</small></div><div><b>⌘</b><strong>Kubernetes</strong><small>Nodes · Events</small></div><div><b>↗</b><strong>Exporters</strong><small>Metrics · Probes</small></div></div>
+              <div class="stack-connector">COLLECT & SHIP SIGNALS　↓</div>
+              <div class="stack-engines"><div><strong>Prometheus</strong><small>METRICS</small></div><div><strong>Loki</strong><small>LOGS</small></div><div><strong>Tempo</strong><small>TRACES</small></div></div>
+              <div class="stack-arrow">↓　CORRELATE & INVESTIGATE　↓</div>
+              <div class="stack-grafana"><b>◉</b><strong>Grafana</strong><small>Dashboards · Alerts · Explore</small></div>
+            </div>
+            <span class="case-index">03 / FULL-STACK OBSERVABILITY</span>
+          </div>
+          <div class="project-content"><div class="project-top"><h3>Unified Observability Stack</h3><a class="project-link" href="https://github.com/naveenkalapala/unified-observability-stack" target="_blank" rel="noreferrer" aria-label="Open unified observability stack repository">↗</a></div><p>A Kubernetes-focused observability learning and implementation space covering metrics, logs and traces with a unified operational view.</p><div class="tags"><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>Tempo</span><span>Helm</span></div></div>
+        </article>
+        <article class="project reveal" data-category="infrastructure automation">
+          <div class="project-visual case-visual case-terraform" aria-label="Illustrative Terraform and AWS EKS infrastructure terminal">
+            <div class="terraform-window">
+              <div class="terraform-head"><span>⌁ TERRAFORM / EKS FOUNDATION</span><span>PLAN</span></div>
+              <div class="terraform-code"><div><i>01</i><span><b>module</b> <em>"vpc"</em> {</span></div><div><i>02</i><span>  source = <em>"./modules/vpc"</em></span></div><div><i>03</i><span>  cidr   = <em>"10.0.0.0/16"</em></span></div><div><i>04</i><span>}</span></div><div><i>05</i><span><b>module</b> <em>"eks"</em> {</span></div><div><i>06</i><span>  source = <em>"./modules/eks"</em></span></div><div><i>07</i><span>  cluster_name = <em>"platform"</em></span></div><div><i>08</i><span>}</span></div></div>
+              <div class="terraform-result"><span>Plan: <b>2 to add</b>, 0 to change, 0 to destroy.</span><strong>✓ READY TO APPLY</strong></div>
+            </div>
+            <span class="case-index">04 / INFRASTRUCTURE AS CODE</span>
+          </div>
+          <div class="project-content"><div class="project-top"><h3>Terraform EKS</h3><a class="project-link" href="https://github.com/naveenkalapala/terraform-eks" target="_blank" rel="noreferrer" aria-label="Open Terraform EKS repository">↗</a></div><p>Infrastructure-as-code work for provisioning AWS infrastructure with reusable Terraform modules and an EKS-focused platform foundation.</p><div class="tags"><span>Terraform</span><span>AWS</span><span>EKS</span><span>IaC</span></div></div>
+        </article>
       </div>
     </div></section>
 
