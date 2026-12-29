@@ -143,12 +143,23 @@
     .keda-head,.logs-head,.trace-head{display:flex;justify-content:space-between;gap:8px;font-size:7px;letter-spacing:.08em;color:#91a99a}.keda-live{color:#8bd49d}.keda-queue{margin:13px auto 10px;width:42%;padding:9px;text-align:center;border:1px solid #355343;background:#14251b;border-radius:5px;display:flex;flex-direction:column;gap:2px}.keda-queue span,.keda-pods>span{font-size:6px;color:#8fa99a}.keda-queue b{font:700 22px var(--display)}.keda-queue small{font-size:7px;color:#91a99a}.keda-flow{display:flex;align-items:center;justify-content:center;gap:13px;color:#9cc7a6;font-size:8px}.keda-flow i{font-style:normal;color:#6b9a79}.keda-pods{margin-top:12px;padding:9px;background:#111d17;border-radius:5px;display:flex;align-items:center;gap:10px}.keda-pods>span{white-space:nowrap}.keda-pods div{display:flex;gap:4px;flex:1}.keda-pods i{height:13px;flex:1;background:#6cae7d;border-radius:2px}.keda-pods b{font-size:8px;color:#a6d9b1}.keda-foot,.logs-foot,.trace-foot{margin-top:10px;padding-top:8px;border-top:1px solid #263a2e;text-align:center;font-size:7px;color:#7e9c87;letter-spacing:.08em}
     .case-logs{background:radial-gradient(ellipse at 50% 45%,#233b36,#081111 75%)}.logs-line{display:grid;grid-template-columns:32px 1.1fr 1.4fr 45px;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid #1b2c27;font-size:7px}.logs-line b{color:#8bc99a}.logs-line .logs-warn{color:#e4b879}.logs-line .logs-error{color:#e58c83}.logs-line em{font-style:normal;color:#c2d2c7}.logs-line small{color:#718b7c;font-size:6px}.logs-route{display:flex;justify-content:center;align-items:center;gap:13px;margin-top:12px;font-size:8px;color:#b4d4bd}.logs-route i{font-style:normal;color:#7ab78a}.case-traces{background:radial-gradient(ellipse at 50% 45%,#28364b,#0a101b 75%)}.trace-panel{background:#101827;border-color:#34465e}.trace-head{color:#9db1cb;margin-bottom:13px}.trace-service{display:grid;grid-template-columns:65px 1fr 45px;align-items:center;gap:9px;margin:10px 0;font-size:8px}.trace-service b{font-weight:500;color:#dbe6f4}.trace-service span{height:10px;background:#202d40;border-radius:2px;overflow:hidden}.trace-service i{display:block;height:100%;background:linear-gradient(90deg,#4c8c9c,#88c6c3);border-radius:2px}.trace-service small{text-align:right;color:#9aacc2;font-size:7px}
     @media(max-width:640px){.keda-panel,.logs-panel,.trace-panel{padding:10px}.logs-line{grid-template-columns:28px 1fr 1.2fr 36px;gap:4px;font-size:6px}.trace-service{grid-template-columns:55px 1fr 38px}}
-\n  \n    /* Compact About emoji */
-    .about-aside{display:flex;flex-direction:row;align-items:center;gap:18px}
-    .about-avatar{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;background:var(--accent-2);border:1px solid var(--line);border-radius:10px;font-size:38px;line-height:1}
-    .about-aside .eyebrow{margin:0 0 8px}
-    .about-aside .mono{font:400 12px/1.8 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
-    @media(max-width:850px){.about-aside{align-items:center;gap:16px}.about-avatar{width:68px;height:68px;flex-basis:68px;font-size:34px}}
+\n  \n    /* About: custom observability signal card */
+    .about-aside{display:block;max-width:330px}
+    .signal-card{position:relative;overflow:hidden;min-height:286px;padding:22px 21px 16px;border:1px solid #293b36;border-radius:12px;background:radial-gradient(ellipse at 85% 12%,rgba(95,164,133,.18),transparent 45%),#101714;color:#e8f0eb;box-shadow:0 18px 45px rgba(0,0,0,.12)}
+    .signal-card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.12) 5px)}
+    .signal-card-head,.signal-card-foot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font:9px var(--mono);letter-spacing:.12em;color:#8fa69a}
+    .signal-card-head i,.signal-rows span i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8ac7a0;box-shadow:0 0 10px rgba(138,199,160,.75)}
+    .signal-card-title{position:relative;z-index:1;margin:25px 0 16px;font:700 29px/1.02 var(--display);letter-spacing:-.055em}
+    .signal-card-title em{color:#8ac7a0;font-style:normal}
+    .signal-wave{position:relative;z-index:1;height:44px;display:flex;align-items:center;gap:4px;border-bottom:1px solid #2c4037;padding:0 0 10px}
+    .signal-wave i{flex:1;height:var(--h,35%);border-radius:3px 3px 0 0;background:linear-gradient(180deg,#9ad4ad,#477d62);opacity:.9;animation:signal-pulse 1.8s ease-in-out infinite alternate}
+    .signal-wave i:nth-child(3n){--h:85%;animation-delay:-.7s}.signal-wave i:nth-child(3n + 1){--h:55%;animation-delay:-1.2s}.signal-wave i:nth-child(4n){--h:100%;animation-delay:-.3s}
+    @keyframes signal-pulse{from{transform:scaleY(.58);transform-origin:bottom;opacity:.55}to{transform:scaleY(1);transform-origin:bottom;opacity:1}}
+    .signal-rows{position:relative;z-index:1;display:grid;grid-template-columns:10px 1fr auto;gap:9px 7px;align-items:center;margin:14px 0 18px;font:9px var(--mono);letter-spacing:.1em;color:#b7c8bd}
+    .signal-rows span{display:contents}.signal-rows span i{width:5px;height:5px}.signal-rows b{font-weight:400;color:#71877a}
+    .signal-card-foot{padding-top:12px;border-top:1px solid #2c4037;font-size:8px}
+    @media(max-width:850px){.about-aside{max-width:100%}.signal-card{min-height:260px}.signal-card-title{font-size:27px}}
+    @media(prefers-reduced-motion:reduce){.signal-wave i{animation:none}}
   </style>
 </head>
 <body>
@@ -207,7 +218,15 @@
     <section class="section" id="about"><div class="wrap">
       <div class="section-head reveal"><div><div class="eyebrow">01 / A LITTLE ABOUT ME</div><h2>Curiosity meets<br>operational thinking.</h2></div><p>I like understanding what happens beneath the surface — and building tools that make complex systems feel less complex.</p></div>
       <div class="about-grid reveal">
-        <div class="about-aside"><div class="about-avatar" aria-label="Technologist emoji">👨🏽‍💻</div><div><div class="eyebrow">ENGINEER · BUILDER · LEARNER</div><p class="mono">Based in India<br>Building for the cloud</p></div></div>
+        <div class="about-aside">
+          <div class="signal-card" aria-label="Observability signal monitor illustration">
+            <div class="signal-card-head"><span>FIELD NOTES / 001</span><i></i></div>
+            <div class="signal-card-title">Make the<br><em>invisible</em> visible.</div>
+            <div class="signal-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="signal-rows"><span><i></i> METRICS</span><b>01</b><span><i></i> LOGS</span><b>02</b><span><i></i> TRACES</span><b>03</b></div>
+            <div class="signal-card-foot"><span>ENGINEER · BUILDER · LEARNER</span><span>INDIA ↗</span></div>
+          </div>
+        </div>
         <div class="about-copy"><h3>Reliable infrastructure is a product — not just a collection of tools.</h3><p>My work spans Site Reliability Engineering, DevOps and Observability Engineering. I work with cloud-native platforms and distributed systems, helping teams move from scattered signals and reactive troubleshooting toward shared visibility and repeatable operations.</p><p>I'm especially interested in the practical side of observability: useful metrics, actionable alerts, centralized logs, traces that explain behaviour, and automation that gives engineers time back.</p><p>Outside day-to-day operations, I build small engineering projects to explore ideas, sharpen my understanding and turn recurring problems into reusable solutions.</p><div class="about-note">My approach: understand the failure mode, make the system observable, automate the repeatable parts, and document what the next engineer needs to know.</div></div>
       </div>
     </div></section>
