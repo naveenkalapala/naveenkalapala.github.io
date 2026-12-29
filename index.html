@@ -138,7 +138,17 @@
     .terraform-result b{color:#e3eee0}.terraform-result strong{color:#9bd49c;font-size:7px;white-space:nowrap}
     @media(max-width:640px){.project-visual.case-visual{height:235px;padding:14px 12px 30px}.case-window{padding:9px}.case-index{left:14px;bottom:10px}.grafana-frame{padding:10px}.grafana-stats b{font-size:17px}.stack-board{padding:10px}.terraform-window{padding:10px}.terraform-code{font-size:7px}}
 
-  </style>
+
+    /* Gaming-inspired mission HUD — visual flavour, not live telemetry */
+    .mission-strip{padding:20px 0;background:#080d0b;color:#e9f1eb;border-top:1px solid #1d3025;border-bottom:1px solid #1d3025}
+    .mission-hud{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+    .mission-copy{display:flex;flex-direction:column;gap:4px}.mission-kicker,.mission-stats small,.mission-corner{font:8px var(--mono);letter-spacing:.13em;color:#82a891}.mission-copy strong{font:700 24px var(--display);letter-spacing:-.04em}.mission-copy>span:last-child{font-size:11px;color:#a4b4a8}
+    .mission-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mission-stats div{border-left:1px solid #284434;padding:4px 12px;display:flex;flex-direction:column;gap:7px}.mission-stats b{font:9px var(--mono);letter-spacing:.03em;color:#d5e7d9}.mission-corner{position:absolute;right:0;top:-13px;font-size:7px;color:#557a63}
+    .case-keda{background:radial-gradient(ellipse at 50% 45%,#253b30,#07100d 75%)}.keda-panel,.logs-panel,.trace-panel{width:min(100%,490px);padding:15px;background:#0b1411;border:1px solid #294237;border-radius:8px;color:#dce9df;box-shadow:0 18px 45px rgba(0,0,0,.35);font-family:var(--mono)}
+    .keda-head,.logs-head,.trace-head{display:flex;justify-content:space-between;gap:8px;font-size:7px;letter-spacing:.08em;color:#91a99a}.keda-live{color:#8bd49d}.keda-queue{margin:13px auto 10px;width:42%;padding:9px;text-align:center;border:1px solid #355343;background:#14251b;border-radius:5px;display:flex;flex-direction:column;gap:2px}.keda-queue span,.keda-pods>span{font-size:6px;color:#8fa99a}.keda-queue b{font:700 22px var(--display)}.keda-queue small{font-size:7px;color:#91a99a}.keda-flow{display:flex;align-items:center;justify-content:center;gap:13px;color:#9cc7a6;font-size:8px}.keda-flow i{font-style:normal;color:#6b9a79}.keda-pods{margin-top:12px;padding:9px;background:#111d17;border-radius:5px;display:flex;align-items:center;gap:10px}.keda-pods>span{white-space:nowrap}.keda-pods div{display:flex;gap:4px;flex:1}.keda-pods i{height:13px;flex:1;background:#6cae7d;border-radius:2px}.keda-pods b{font-size:8px;color:#a6d9b1}.keda-foot,.logs-foot,.trace-foot{margin-top:10px;padding-top:8px;border-top:1px solid #263a2e;text-align:center;font-size:7px;color:#7e9c87;letter-spacing:.08em}
+    .case-logs{background:radial-gradient(ellipse at 50% 45%,#233b36,#081111 75%)}.logs-line{display:grid;grid-template-columns:32px 1.1fr 1.4fr 45px;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid #1b2c27;font-size:7px}.logs-line b{color:#8bc99a}.logs-line .logs-warn{color:#e4b879}.logs-line .logs-error{color:#e58c83}.logs-line em{font-style:normal;color:#c2d2c7}.logs-line small{color:#718b7c;font-size:6px}.logs-route{display:flex;justify-content:center;align-items:center;gap:13px;margin-top:12px;font-size:8px;color:#b4d4bd}.logs-route i{font-style:normal;color:#7ab78a}.case-traces{background:radial-gradient(ellipse at 50% 45%,#28364b,#0a101b 75%)}.trace-panel{background:#101827;border-color:#34465e}.trace-head{color:#9db1cb;margin-bottom:13px}.trace-service{display:grid;grid-template-columns:65px 1fr 45px;align-items:center;gap:9px;margin:10px 0;font-size:8px}.trace-service b{font-weight:500;color:#dbe6f4}.trace-service span{height:10px;background:#202d40;border-radius:2px;overflow:hidden}.trace-service i{display:block;height:100%;background:linear-gradient(90deg,#4c8c9c,#88c6c3);border-radius:2px}.trace-service small{text-align:right;color:#9aacc2;font-size:7px}
+    @media(max-width:640px){.mission-hud{grid-template-columns:1fr;gap:16px}.mission-stats{grid-template-columns:1fr 1fr 1fr;gap:4px}.mission-stats div{padding:4px 7px}.mission-stats b{font-size:7px}.mission-copy strong{font-size:21px}.mission-corner{top:-10px}.keda-panel,.logs-panel,.trace-panel{padding:10px}.logs-line{grid-template-columns:28px 1fr 1.2fr 36px;gap:4px;font-size:6px}.trace-service{grid-template-columns:55px 1fr 38px}}
+\n  </style>
 </head>
 <body>
   <div class="topline" id="scroll-progress"></div>
@@ -192,7 +202,9 @@
 
     <div class="intro-strip"><div class="wrap strip-inner"><span class="strip-label">Working with</span><div class="strip-items"><span>Amazon EKS</span><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>Terraform</span><span>Python</span></div></div></div>
 
-    <section class="section" id="about"><div class="wrap">
+
+    <div class="mission-strip"><div class="wrap mission-hud"><div class="mission-copy"><span class="mission-kicker">SIDE QUEST / 001 · EA GAMING DNA</span><strong>Keep the game online.</strong><span>Reliability engineering for always-on digital experiences.</span></div><div class="mission-stats"><div><small>PRIMARY OBJECTIVE</small><b>RELIABILITY</b></div><div><small>CORE SIGNALS</small><b>METRICS / LOGS / TRACES</b></div><div><small>ENGINEER MODE</small><b>BUILD · OBSERVE · IMPROVE</b></div></div><span class="mission-corner">INSERT COFFEE ↗</span></div></div>
+\n    <section class="section" id="about"><div class="wrap">
       <div class="section-head reveal"><div><div class="eyebrow">01 / A LITTLE ABOUT ME</div><h2>Curiosity meets<br>operational thinking.</h2></div><p>I like understanding what happens beneath the surface — and building tools that make complex systems feel less complex.</p></div>
       <div class="about-grid reveal">
         <div class="about-aside"><div class="about-stamp">NK.</div><div><div class="eyebrow">ENGINEER · BUILDER · LEARNER</div><p class="mono">Based in India<br>Building for the cloud</p></div></div>
@@ -273,6 +285,27 @@
             <span class="case-index">04 / INFRASTRUCTURE AS CODE</span>
           </div>
           <div class="project-content"><div class="project-top"><h3>Terraform EKS</h3><a class="project-link" href="https://github.com/naveenkalapala/terraform-eks" target="_blank" rel="noreferrer" aria-label="Open Terraform EKS repository">↗</a></div><p>Infrastructure-as-code work for provisioning AWS infrastructure with reusable Terraform modules and an EKS-focused platform foundation.</p><div class="tags"><span>Terraform</span><span>AWS</span><span>EKS</span><span>IaC</span></div></div>
+        </article>
+        <article class="project reveal" data-category="observability automation">
+          <div class="project-visual case-visual case-keda" aria-label="Illustrative event-driven autoscaling workflow">
+            <div class="keda-panel"><div class="keda-head"><span>EVENT-DRIVEN AUTOSCALING</span><span class="keda-live">● ACTIVE</span></div><div class="keda-queue"><span>RABBITMQ QUEUE</span><b>1,240</b><small>pending messages</small></div><div class="keda-flow"><span>QUEUE DEPTH</span><i>→</i><span>KEDA</span><i>→</i><span>HPA</span></div><div class="keda-pods"><span>CONSUMER REPLICAS</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>1 → 10</b></div><div class="keda-foot">SCALE OUT UNDER LOAD · SCALE DOWN WHEN IDLE</div></div>
+            <span class="case-index">05 / EVENT-DRIVEN SCALING</span>
+          </div>
+          <div class="project-content"><div class="project-top"><h3>KEDA RabbitMQ Autoscaling</h3><a class="project-link" href="https://github.com/naveenkalapala/keda-rabbitmq-autoscaling-demo" target="_blank" rel="noreferrer" aria-label="Open KEDA RabbitMQ Autoscaling repository">↗</a></div><p>An end-to-end Kubernetes autoscaling demo using RabbitMQ queue depth as the scaling signal. KEDA exposes the external metric to HPA, scaling message consumers with demand and allowing the workload to scale down when the queue is idle.</p><div class="tags"><span>KEDA</span><span>RabbitMQ</span><span>HPA</span><span>Kubernetes</span></div></div>
+        </article>
+        <article class="project reveal" data-category="observability infrastructure">
+          <div class="project-visual case-visual case-logs" aria-label="Illustrative Grafana Alloy to Loki logging pipeline">
+            <div class="logs-panel"><div class="logs-head"><span>LOG PIPELINE / E-COMMERCE</span><span>LIVE STREAM</span></div><div class="logs-line"><b>INFO</b><span>cart-service</span><em>checkout requested</em><small>12:04:31</small></div><div class="logs-line"><b class="logs-warn">WARN</b><span>payment-service</span><em>retry scheduled</em><small>12:04:32</small></div><div class="logs-line"><b class="logs-error">ERROR</b><span>shipping-service</span><em>upstream timeout</em><small>12:04:33</small></div><div class="logs-route"><span>ALLOY</span><i>→</i><span>LOKI</span><i>→</i><span>GRAFANA</span></div><div class="logs-foot">PARSE · LABEL · SHIP · QUERY</div></div>
+            <span class="case-index">06 / CENTRALIZED LOGGING</span>
+          </div>
+          <div class="project-content"><div class="project-top"><h3>Alloy + Loki Logging Pipeline</h3><a class="project-link" href="https://github.com/naveenkalapala/synthetic-logs-with-alloy" target="_blank" rel="noreferrer" aria-label="Open Alloy Loki Logging Pipeline repository">↗</a></div><p>A production-style Kubernetes logging pipeline for simulated e-commerce services. Grafana Alloy discovers and collects container logs, parses structured JSON, applies labels and ships tenant-aware streams to Loki for querying and dashboards.</p><div class="tags"><span>Grafana Alloy</span><span>Loki</span><span>LogQL</span><span>Kubernetes</span></div></div>
+        </article>
+        <article class="project reveal" data-category="observability">
+          <div class="project-visual case-visual case-traces" aria-label="Illustrative distributed trace across microservices">
+            <div class="trace-panel"><div class="trace-head"><span>DISTRIBUTED TRACE</span><span>TRACE ID · 8f2a…91c</span></div><div class="trace-service"><b>frontend</b><span><i style="width:94%"></i></span><small>420 ms</small></div><div class="trace-service"><b>checkout</b><span><i style="width:78%"></i></span><small>350 ms</small></div><div class="trace-service"><b>payment</b><span><i style="width:46%"></i></span><small>210 ms</small></div><div class="trace-service"><b>database</b><span><i style="width:22%"></i></span><small>95 ms</small></div><div class="trace-foot">PARENT / CHILD SPANS · CORRELATED LOGS</div></div>
+            <span class="case-index">07 / DISTRIBUTED TRACING</span>
+          </div>
+          <div class="project-content"><div class="project-top"><h3>Tempo Distributed Tracing</h3><a class="project-link" href="https://github.com/naveenkalapala/tempo-tracing" target="_blank" rel="noreferrer" aria-label="Open Tempo Distributed Tracing repository">↗</a></div><p>A Kubernetes tracing demo using OpenTelemetry and Grafana Alloy to collect spans from simulated microservices. Grafana Tempo stores traces and connects them with Loki logs for request-level investigation and service-flow visibility.</p><div class="tags"><span>OpenTelemetry</span><span>Tempo</span><span>Alloy</span><span>Loki</span></div></div>
         </article>
       </div>
     </div></section>
